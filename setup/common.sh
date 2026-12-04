@@ -83,6 +83,13 @@ run_gazebo() {
     pixi run gazebo
 }
 
+run_apriltag_sim() {
+    # gz sim survives the SIGHUP sent when the tmux session is killed,
+    # so take down this pane's whole process group on exit
+    trap 'kill -TERM -- -$$' EXIT
+    pixi run apriltag-sim
+}
+
 # Attach to $SESSION_NAME if it already exists. Otherwise install the pixi
 # environment, create the session detached and set MAIN_PANE to its first pane.
 new_session() {
