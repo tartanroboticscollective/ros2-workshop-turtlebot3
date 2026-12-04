@@ -28,11 +28,6 @@
     <arg name="y_pose" value="$(var y_pose)"/>
   </include>
 
-  <include file="$(find-pkg-share turtlebot3_navigation2)/launch/navigation2.launch.py">
-    <arg name="use_sim_time" value="$(var use_sim_time)"/>
-    <arg name="map" value="$(find-pkg-share apriltag_sim)/map/map.yaml"/>
-  </include>
-
   <!-- Apriltag -->
   <arg name="image_topic" default="/camera/image_raw"/>
   <arg name="info_topic" default="/camera/camera_info"/>
