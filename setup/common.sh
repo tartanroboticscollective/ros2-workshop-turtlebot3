@@ -51,29 +51,30 @@ wait_for_zenoh() {
 
 # Keep GUI windows on top: wmctrl on Linux (X11), System Events on macOS
 wait_and_set_top() {
-    local title="$1"
-    [[ -n "${SKIP_SET_TOP:-}" ]] && return 0
-    if [[ "$(uname)" == "Darwin" ]]; then
-        local result
-        while true; do
-            result=$(osascript "$WS_PATH/setup/raise_window.applescript" "$title" 2>&1)
-            case "$result" in
-                raised) return 0 ;;
-                *"assistive access"*)
-                    echo "To bring GUI windows to the front, allow your terminal app in"
-                    echo "System Settings > Privacy & Security > Accessibility."
-                    SKIP_SET_TOP=1
-                    return 0
-                    ;;
-            esac
-            sleep 1
-        done
-    fi
-    command -v wmctrl >/dev/null || return 0
-    while ! wmctrl -l | grep -q "$title"; do
-        sleep 1
-    done
-    wmctrl -r "$title" -b add,above
+    echo "skip set on top"
+    # local title="$1"
+    # [[ -n "${SKIP_SET_TOP:-}" ]] && return 0
+    # if [[ "$(uname)" == "Darwin" ]]; then
+    #     local result
+    #     while true; do
+    #         result=$(osascript "$WS_PATH/setup/raise_window.applescript" "$title" 2>&1)
+    #         case "$result" in
+    #             raised) return 0 ;;
+    #             *"assistive access"*)
+    #                 echo "To bring GUI windows to the front, allow your terminal app in"
+    #                 echo "System Settings > Privacy & Security > Accessibility."
+    #                 SKIP_SET_TOP=1
+    #                 return 0
+    #                 ;;
+    #         esac
+    #         sleep 1
+    #     done
+    # fi
+    # command -v wmctrl >/dev/null || return 0
+    # while ! wmctrl -l | grep -q "$title"; do
+    #     sleep 1
+    # done
+    # wmctrl -r "$title" -b add,above
 }
 
 run_gazebo() {
