@@ -29,6 +29,7 @@ setup(
     entry_points={
         'console_scripts': [
             'apriltag_nav = apriltag_nav.apriltag_nav:main',
+            'pub_initial_pose = apriltag_nav.pub_initial_pose:main',
         ],
     },
 )
