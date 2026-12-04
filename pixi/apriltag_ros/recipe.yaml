@@ -1,5 +1,5 @@
 package:
-  name: ros-jazzy-apriltag-ros
+  name: ros-lyrical-apriltag-ros
   version: 3.4.0
 
 source:
@@ -23,7 +23,7 @@ requirements:
     - ${{ compiler('c') }}
     - if: osx
       then:
-        # Match robostack-jazzy's clang 21: libc++ 23 removed std::wstring_convert,
+        # Match robostack-lyrical's clang 21: libc++ 23 removed std::wstring_convert,
         # which rosidl_runtime_cpp still uses
         - libcxx-devel 21.*
     - cmake
@@ -36,25 +36,25 @@ requirements:
     - libopencv
     - eigen
     - apriltag
-    - ros-jazzy-ament-cmake
-    - ros-jazzy-ros-workspace
-    - ros-jazzy-rclcpp
-    - ros-jazzy-rclcpp-components
-    - ros-jazzy-sensor-msgs
-    - ros-jazzy-tf2-ros
-    - ros-jazzy-apriltag-msgs
-    - ros-jazzy-image-transport
-    - ros-jazzy-cv-bridge
+    - ros-lyrical-ament-cmake
+    - ros-lyrical-ros-workspace
+    - ros-lyrical-rclcpp
+    - ros-lyrical-rclcpp-components
+    - ros-lyrical-sensor-msgs
+    - ros-lyrical-tf2-ros
+    - ros-lyrical-apriltag-msgs
+    - ros-lyrical-image-transport
+    - ros-lyrical-cv-bridge
   run:
-    - ros-jazzy-rclcpp
-    - ros-jazzy-rclcpp-components
-    - ros-jazzy-sensor-msgs
-    - ros-jazzy-tf2-ros
-    - ros-jazzy-apriltag-msgs
-    - ros-jazzy-image-transport
-    - ros-jazzy-image-transport-plugins
-    - ros-jazzy-image-proc
-    - ros-jazzy-cv-bridge
+    - ros-lyrical-rclcpp
+    - ros-lyrical-rclcpp-components
+    - ros-lyrical-sensor-msgs
+    - ros-lyrical-tf2-ros
+    - ros-lyrical-apriltag-msgs
+    - ros-lyrical-image-transport
+    - ros-lyrical-image-transport-plugins
+    - ros-lyrical-image-proc
+    - ros-lyrical-cv-bridge
 
 tests:
   - script:

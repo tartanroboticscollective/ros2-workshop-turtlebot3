@@ -1,7 +1,7 @@
 [workspace]
 name = "ros2-workshop-turtlebot3"
-description = "ROS 2 Turtlebot 3 Jazzy workshop environment"
-channels = ["https://prefix.dev/robostack-jazzy"]
+description = "ROS 2 Turtlebot 3 lyrical workshop environment"
+channels = ["https://prefix.dev/robostack-lyrical"]
 platforms = [
     "linux-64",
     "linux-aarch64",
@@ -13,14 +13,14 @@ requires-pixi = ">=0.85.0"
 # Pin the ROS distro mutex used by the source-built packages (apriltag_ros,
 # cartographer_ros).
 [workspace.build-variants]
-ros2-distro-mutex = ["0.21.*"]
+ros2-distro-mutex = ["0.22.*"]
 
 [environments]
 lint = { features = ["lint"], no-default-feature = true }
 
 [dependencies]
 # Core dependencies
-ros-jazzy-desktop = "*"
+ros-lyrical-desktop = "*"
 colcon-common-extensions = "*"
 # Build tools for ament_cmake packages (apriltag_find_interfaces)
 compilers = "*"
@@ -31,32 +31,33 @@ pkg-config = "*"
 bash = "*"
 tmux = "*"
 # ROS dependencies
-ros-jazzy-compressed-image-transport = "*"
-ros-jazzy-compressed-depth-image-transport = "*"
-ros-jazzy-image-transport = "*"
-ros-jazzy-point-cloud-transport = "*"
-ros-jazzy-point-cloud-transport-plugins = "*"
-ros-jazzy-rmw-zenoh-cpp = "*"
+ros-lyrical-compressed-image-transport = "*"
+ros-lyrical-compressed-depth-image-transport = "*"
+ros-lyrical-image-transport = "*"
+ros-lyrical-point-cloud-transport = "*"
+ros-lyrical-point-cloud-transport-plugins = "*"
+ros-lyrical-rmw-zenoh-cpp = "*"
 # ROS tools
-ros-jazzy-rqt-common-plugins = "*"
-ros-jazzy-rqt-robot-steering = "*"
-ros-jazzy-rqt-tf-tree = "*"
-ros-jazzy-rviz2 = "*"
-ros-jazzy-foxglove-bridge = "*"
+ros-lyrical-rqt-common-plugins = "*"
+ros-lyrical-rqt-robot-steering = "*"
+ros-lyrical-rqt-tf-tree = "*"
+ros-lyrical-rviz2 = "*"
+ros-lyrical-foxglove-bridge = "*"
 # Turtlebot 3 pc setup
-ros-jazzy-cartographer = "*"
-ros-jazzy-cartographer-ros = "*"
-# Patched build of the package behind the ros-jazzy-cartographer-ros metapackage
-ros2-cartographer-ros = { path = "pixi/cartographer_ros" }
-ros-jazzy-navigation2 = "*"
-ros-jazzy-nav2-bringup = "*"
+ros-lyrical-cartographer = "*"
+ros-lyrical-cartographer-ros = "*"
+# Patched build of the package behind the ros-lyrical-cartographer-ros metapackage
+ros2-cartographer-ros = "*"
+ros-lyrical-navigation2 = "*"
+ros-lyrical-nav2-bringup = "*"
 # Perception + Apriltags
-ros-jazzy-apriltag-ros = { path = "pixi/apriltag_ros" }
+ros-lyrical-apriltag-ros = { path = "pixi/apriltag_ros" }
 # Turtlebot 3 simulation and dependencies
-ros-jazzy-turtlebot3 = "*"
-ros-jazzy-turtlebot3-gazebo = "*"
-ros-jazzy-turtlebot3-msgs = "*"
-ros-jazzy-dynamixel-sdk = "*"
+# ros-lyrical-turtlebot3 = "*"
+ros-lyrical-turtlebot3-gazebo = "*"
+ros-lyrical-turtlebot3-msgs = "*"
+ros-lyrical-dynamixel-sdk = "*"
+ros-lyrical-rqt-graph = ">=1.8.5,<2"
 
 [activation]
 scripts = ["pixi/activate.sh"]
@@ -89,7 +90,7 @@ turtlesim-teleop = {
     description = "Drive the turtlesim turtle with the keyboard",
 }
 rqt-graph = {
-    cmd = "rqt_graph",
+    cmd = "ros2 run rqt_graph rqt_graph",
     description = "Show the ROS graph in rqt",
 }
 teleop = {

@@ -1,4 +1,4 @@
-# cartographer_ros built from source: the robostack-jazzy binary's
+# cartographer_ros built from source: the robostack-lyrical binary's
 # cartographer_node aborts at startup (see shared-lib-duplicate-gflags.patch).
 [package]
 name = "ros2-cartographer-ros"

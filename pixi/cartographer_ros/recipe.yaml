@@ -4,17 +4,17 @@ package:
 
 source:
   git: https://github.com/ros2-gbp/cartographer_ros-release.git
-  tag: release/jazzy/cartographer_ros/2.0.9003-2
+  tag: release/lyrical/cartographer_ros/2.0.9003-2
   patches:
-    # Copied verbatim from RoboStack/ros-jazzy (patch/ros-jazzy-cartographer-ros.patch)
-    - ros-jazzy-cartographer-ros.patch
+    # Copied verbatim from RoboStack/ros-lyrical (patch/ros-lyrical-cartographer-ros.patch)
+    - ros-lyrical-cartographer-ros.patch
     # Fix cartographer_node aborting at startup when built as a shared library
     - shared-lib-duplicate-gflags.patch
 
 build:
   number: 0
   script:
-    - export ROS_DISTRO=jazzy
+    - export ROS_DISTRO=lyrical
     - cmake -G Ninja -S . -B build ${CMAKE_ARGS} -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF
     - cmake --build build
     - cmake --install build
@@ -25,7 +25,7 @@ requirements:
     - ${{ compiler('c') }}
     - if: osx
       then:
-        # Match robostack-jazzy's clang 21: libc++ 23 removed std::wstring_convert,
+        # Match robostack-lyrical's clang 21: libc++ 23 removed std::wstring_convert,
         # which rosidl_runtime_cpp still uses
         - libcxx-devel 21.*
     - cmake

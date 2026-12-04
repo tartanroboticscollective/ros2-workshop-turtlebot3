@@ -9,7 +9,7 @@ gflags registers each flag twice, and cartographer_node aborts at startup:
   ERROR: flag 'collect_metrics' was defined more than once (in files
   'src/offline_node.cpp' and 'src/node_main.cpp').
 
-Applies on top of RoboStack's ros-jazzy-cartographer-ros.patch.
+Applies on top of RoboStack's ros-lyrical-cartographer-ros.patch.
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 31e2f96..6c79e7c 100644
