@@ -14,6 +14,15 @@ requires-pixi = ">=0.85.0"
 [workspace.build-variants]
 ros2-distro-mutex = ["0.21.*"]
 
+# Build apriltag_ros for the same macOS as the robostack-jazzy packages it links
+[workspace.target.osx-arm64.build-variants]
+c_stdlib = ["macosx_deployment_target"]
+c_stdlib_version = ["14.0"]
+
+[workspace.target.linux.build-variants]
+c_stdlib = ["sysroot"]
+c_stdlib_version = ["2.28"]
+
 [environments]
 lint = { features = ["lint"], no-default-feature = true }
 
