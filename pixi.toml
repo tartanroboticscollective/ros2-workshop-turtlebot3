@@ -78,6 +78,7 @@ clean = {
 }
 workshop-shell = {
     cmd = "bash --rcfile pixi/bashrc -i",
+    depends-on = ["build"],
     description = "Open an interactive shell in the workshop environment",
 }
 # Workshop processes, run by the tmux sessions in the start_*.sh scripts.
@@ -95,7 +96,7 @@ turtlesim-teleop = {
     description = "Drive the turtlesim turtle with the keyboard",
 }
 rqt-graph = {
-    cmd = "rqt_graph",
+    cmd = "ros2 run rqt_graph rqt_graph",
     description = "Show the ROS graph in rqt",
 }
 teleop = {
@@ -121,6 +122,25 @@ map-save = {
 navigation = {
     cmd = "ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=$PIXI_PROJECT_ROOT/maps/map.yaml use_sim_time:=True",
     description = "Run Nav2 on the saved map in maps/",
+}
+apriltag-sim = {
+    cmd = "ros2 launch apriltag_sim apriltag_world.launch.xml",
+    depends-on = ["build"],
+    description = "Launch custom Apriltag Simulation with camera-enabled Turtlebot"
+}
+apriltag-find-tag = {
+    cmd = 'ros2 service call /apriltag_find_service/find_tag apriltag_find_interfaces/srv/FindTag "tag_id: {{ tag_id }}"',
+    description = "Launch custom Apriltag Simulation with camera-enabled Turtlebot",
+    args = ["tag_id"]
+}
+apriltag-navigation = {
+    cmd = "ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=$PIXI_PROJECT_ROOT/src/apriltag_sim/map/map.yaml use_sim_time:=True",
+    depends-on = ["build"], 
+    description = "Run Nav2 on custom ApriltagSim map" 
+}
+pub-initial-pose = { 
+    cmd = "sleep 10 && ros2 run apriltag_nav pub_initial_pose", 
+description = "Send initial pose to setup ROS2 Navigation automatically without manual setup in RViz" 
 }
 
 [feature.lint.dependencies]
