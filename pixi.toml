@@ -135,12 +135,12 @@ apriltag-find-tag = {
 }
 apriltag-navigation = {
     cmd = "ros2 launch turtlebot3_navigation2 navigation2.launch.py map:=$PIXI_PROJECT_ROOT/src/apriltag_sim/map/map.yaml use_sim_time:=True",
-    depends-on = ["build"], 
-    description = "Run Nav2 on custom ApriltagSim map" 
+    depends-on = ["build"],
+    description = "Run Nav2 on custom ApriltagSim map"
 }
-pub-initial-pose = { 
-    cmd = "sleep 10 && ros2 run apriltag_nav pub_initial_pose", 
-description = "Send initial pose to setup ROS2 Navigation automatically without manual setup in RViz" 
+pub-initial-pose = {
+    cmd = "sleep 10 && ros2 run apriltag_nav pub_initial_pose",
+    description = "Send initial pose to setup ROS2 Navigation automatically without manual setup in RViz"
 }
 
 [feature.lint.dependencies]
