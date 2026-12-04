@@ -63,7 +63,7 @@ scripts = ["pixi/activate.sh"]
 
 [tasks]
 build = {
-    cmd = "colcon build --symlink-install --cmake-args -G Ninja",
+    cmd = "colcon build --symlink-install --cmake-args -G Ninja -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON",
     description = "Build the workshop packages in src/",
 }
 clean = {
