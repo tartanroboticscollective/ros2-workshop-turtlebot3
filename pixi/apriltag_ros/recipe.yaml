@@ -21,6 +21,7 @@ requirements:
   build:
     - ${{ compiler('cxx') }}
     - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
     - if: osx
       then:
         # Match robostack-jazzy's clang 21: libc++ 23 removed std::wstring_convert,
