@@ -130,7 +130,7 @@ apriltag-sim = {
 }
 apriltag-find-tag = {
     cmd = 'ros2 service call /apriltag_find_service/find_tag apriltag_find_interfaces/srv/FindTag "tag_id: {{ tag_id }}"',
-    description = "Launch custom Apriltag Simulation with camera-enabled Turtlebot",
+    description = "Call ROS2 Service to trigger Turtlebot to find a specific Apriltag ID",
     args = ["tag_id"]
 }
 apriltag-navigation = {
