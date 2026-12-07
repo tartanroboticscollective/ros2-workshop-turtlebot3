@@ -11,6 +11,11 @@ export RCUTILS_COLORIZED_OUTPUT=1
 # Keep Gazebo transport on loopback, multicast discovery fails on some networks
 export GZ_IP="${GZ_IP:-127.0.0.1}"
 
+# A system ROS install sourced in ~/.bashrc (/opt/ros/jazzy/setup.bash) sets
+# GZ_CONFIG_PATH, which makes our gz load the system's gz-sim plugins and die
+# with "undefined symbol" errors. Point it back at this environment.
+export GZ_CONFIG_PATH="$CONDA_PREFIX/share/gz"
+
 export TURTLEBOT3_MODEL="${TURTLEBOT3_MODEL:-burger_cam}"
 
 # conda-forge's cartographer can't find its own configuration_files (conda's
