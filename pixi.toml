@@ -104,7 +104,7 @@ teleop = {
     description = "Drive the TurtleBot3 with the keyboard",
 }
 rviz = {
-    cmd = "ros2 run rviz2 rviz2 -d $PIXI_PROJECT_ROOT/config/default.rviz --ros-args -p use_sim_time:=true",
+    cmd = "ros2 run rviz2 rviz2 -d $PIXI_PROJECT_ROOT/config/default.rviz --ros-args -p use_sim_time:=false",
     description = "Open RViz with the workshop config",
 }
 gazebo = {

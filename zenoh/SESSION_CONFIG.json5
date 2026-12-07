@@ -3,13 +3,13 @@
 
   connect: {
     endpoints: [
-      "tcp/127.0.0.1:7447"
+      "udp/127.0.0.1:7447"
     ]
   },
 
   listen: {
     endpoints: [
-      "tcp/0.0.0.0:0"
+      "udp/0.0.0.0:0"
     ]
   },
 
@@ -21,7 +21,7 @@
 
   transport: {
     link: {
-      protocols: ["tcp"]
+      protocols: ["udp"]
     }
   }
 }

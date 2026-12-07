@@ -98,7 +98,7 @@ case "${1:-}" in
 
     zenoh)
         echo "Starting Zenoh router..."
-        ZENOH_CONFIG_OVERRIDE='mode="router";connect/endpoints=["tcp/'"$TURTLEBOT3_IP"':7447"]' \
+        #ZENOH_CONFIG_OVERRIDE='mode="router";connect/endpoints=["udp/'"$TURTLEBOT3_IP"':7447"]' \
             pixi run zenoh
         tmux kill-session -t "$SESSION_NAME"
         ;;

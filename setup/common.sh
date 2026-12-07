@@ -42,7 +42,7 @@ wait_for_zenoh() {
     echo "Waiting for the Zenoh router to be running..."
 
     # Wait for the router port (see zenoh/ROUTER_CONFIG.json5) to accept connections
-    while ! (echo >/dev/tcp/127.0.0.1/7447) 2>/dev/null; do
+    while ! (echo >/dev/udp/127.0.0.1/7447) 2>/dev/null; do
         sleep 1
     done
 

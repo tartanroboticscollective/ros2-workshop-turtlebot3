@@ -2,7 +2,11 @@
   mode: "router",
 
   listen: {
-    endpoints: ["tcp/0.0.0.0:7447"]
+    endpoints: ["udp/0.0.0.0:7447"]
+  },
+
+  connect: {
+    endpoints: ["udp/192.168.105.204:7447"]
   },
 
   scouting: {
@@ -13,7 +17,7 @@
 
   transport: {
     link: {
-      protocols: ["tcp"]
+      protocols: ["udp"]
     }
   }
 }
